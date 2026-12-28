@@ -59,8 +59,9 @@ class Druck:
             i = infos.get(fach, {})
             kg = preis_fuer(f"{i.get('typ') or ''} {i.get('name') or ''}", preise, standard)
             self.faecher.append({"fach": fach, "g": round(g, 2), "eur_kg": kg, **i})
-        if not self.faecher and gramm > 0:
-            self.faecher = [{"fach": None, "g": round(gramm, 2), "eur_kg": standard}]
+        # Bei gemischten Drucken fehlt manchmal ein Fach, etwa die externe Spule. Auch das kostet.
+        if (offen := gramm - sum(je_fach.values())) > (0.1 if self.faecher else 0):
+            self.faecher.append({"fach": None, "g": round(offen, 2), "eur_kg": standard})
 
     def filament_eur(self, anteil: float = 1.0) -> float:
         """Was das Filament kostet."""
