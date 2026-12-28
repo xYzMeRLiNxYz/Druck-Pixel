@@ -197,6 +197,9 @@ class Zentrale:
         self.druck = x = Druck(von=jetzt, lief=zustand != "prepare", zaehler=self._zaehler())
         if (t := self._lies(c.CONF_TITEL)) and t.state not in c.WEG and t.state:
             x.name = t.state
+        # Der Fortschritt steht am Anfang oft schon auf 0 und ändert sich dann nicht. Bei 100 stammt er noch vom letzten Druck.
+        if (f := zahl(self._lies(c.CONF_FORTSCHRITT))) is not None:
+            x.anteil = f / 100 if zustand != "prepare" and 0 <= f < 100 else 0.0
         self._melden(c.GESTARTET, {"name": x.name})
 
     @callback
