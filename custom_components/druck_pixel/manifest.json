@@ -1,0 +1,19 @@
+{
+  "domain": "druck_pixel",
+  "name": "Druck Pixel",
+  "after_dependencies": [
+    "bambu_lab",
+    "camera",
+    "image"
+  ],
+  "codeowners": [
+    "@xYzMeRLiNxYz"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/xYzMeRLiNxYz/Druck-Pixel",
+  "integration_type": "device",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/xYzMeRLiNxYz/Druck-Pixel/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

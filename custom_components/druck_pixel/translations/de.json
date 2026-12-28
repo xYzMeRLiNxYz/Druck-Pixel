@@ -1,0 +1,169 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Druck Pixel",
+        "description": "Bei einem Drucker von Bambu Lab füllt sich der nächste Schritt fast von selbst aus.",
+        "data": {
+          "name": "Name",
+          "drucker": "Drucker"
+        },
+        "data_description": {
+          "drucker": "Freiwillig, nur für die Bambu-Lab-Integration."
+        }
+      },
+      "werte": {
+        "title": "Woher kommen die Werte?",
+        "data": {
+          "status": "Druckstatus",
+          "filament_kg": "Filamentpreis",
+          "energie": "Energiezähler",
+          "strompreis": "Strompreis",
+          "gewicht": "Gewicht des Drucks",
+          "faecher": "Fächer im AMS",
+          "knapp_g": "Knapp ab",
+          "kamera": "Kamera",
+          "titelbild": "Bild vom Modell",
+          "titel": "Name des Drucks",
+          "fortschritt": "Fortschritt"
+        },
+        "data_description": {
+          "status": "Mit Zuständen wie running, pause, finish und failed.",
+          "filament_kg": "Gilt für alles, wofür du keinen eigenen Preis anlegst.",
+          "energie": "Freiwillig. Zähler in kWh der Steckdose, an der nur der Drucker hängt.",
+          "strompreis": "Freiwillig, in € oder ct je kWh.",
+          "gewicht": "Freiwillig. Ohne Gewicht gibt es nur Stromkosten.",
+          "faecher": "Freiwillig. Damit klappen Farben, eigene Preise und die Warnung, wenn eine Rolle nicht reicht.",
+          "knapp_g": "Hat eine Rolle nach einem Druck weniger, kommt eine Meldung. Das kennt das AMS nur bei Rollen von Bambu Lab.",
+          "kamera": "Freiwillig, für ein Foto am Ende.",
+          "titelbild": "Freiwillig.",
+          "titel": "Freiwillig.",
+          "fortschritt": "Freiwillig. Damit wird bei einem Abbruch geschätzt, wie viel Filament weg ist."
+        }
+      },
+      "reconfigure": {
+        "title": "Einstellungen ändern",
+        "data": {
+          "status": "Druckstatus",
+          "filament_kg": "Filamentpreis",
+          "energie": "Energiezähler",
+          "strompreis": "Strompreis",
+          "gewicht": "Gewicht des Drucks",
+          "faecher": "Fächer im AMS",
+          "knapp_g": "Knapp ab",
+          "kamera": "Kamera",
+          "titelbild": "Bild vom Modell",
+          "titel": "Name des Drucks",
+          "fortschritt": "Fortschritt"
+        },
+        "data_description": {
+          "status": "Mit Zuständen wie running, pause, finish und failed.",
+          "filament_kg": "Gilt für alles, wofür du keinen eigenen Preis anlegst.",
+          "energie": "Freiwillig. Zähler in kWh der Steckdose, an der nur der Drucker hängt.",
+          "strompreis": "Freiwillig, in € oder ct je kWh.",
+          "gewicht": "Freiwillig. Ohne Gewicht gibt es nur Stromkosten.",
+          "faecher": "Freiwillig. Damit klappen Farben, eigene Preise und die Warnung, wenn eine Rolle nicht reicht.",
+          "knapp_g": "Hat eine Rolle nach einem Druck weniger, kommt eine Meldung. Das kennt das AMS nur bei Rollen von Bambu Lab.",
+          "kamera": "Freiwillig, für ein Foto am Ende.",
+          "titelbild": "Freiwillig.",
+          "titel": "Freiwillig.",
+          "fortschritt": "Freiwillig. Damit wird bei einem Abbruch geschätzt, wie viel Filament weg ist."
+        }
+      }
+    },
+    "error": {
+      "name": "Bitte einen Namen eingeben."
+    },
+    "abort": {
+      "already_configured": "Diesen Drucker gibt es schon.",
+      "reconfigure_successful": "Gespeichert."
+    }
+  },
+  "config_subentries": {
+    "preis": {
+      "entry_type": "Filamentpreis",
+      "initiate_flow": {
+        "user": "Filamentpreis hinzufügen",
+        "reconfigure": "Preis ändern"
+      },
+      "step": {
+        "user": {
+          "title": "Filamentpreis hinzufügen",
+          "data": {
+            "passt_zu": "Passt zu",
+            "eur_kg": "Preis"
+          },
+          "data_description": {
+            "passt_zu": "Material oder Name, zum Beispiel ASA oder PLA Silk. Passt mehreres, gewinnt das genauere."
+          }
+        },
+        "reconfigure": {
+          "title": "Preis ändern",
+          "data": {
+            "passt_zu": "Passt zu",
+            "eur_kg": "Preis"
+          },
+          "data_description": {
+            "passt_zu": "Material oder Name, zum Beispiel ASA oder PLA Silk. Passt mehreres, gewinnt das genauere."
+          }
+        }
+      },
+      "error": {
+        "name": "Bitte etwas eintragen.",
+        "gibt_es": "Dafür gibt es schon einen Preis."
+      },
+      "abort": {
+        "reconfigure_successful": "Gespeichert."
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "letzter": {
+        "name": "Letzter Druck"
+      },
+      "kosten": {
+        "name": "Kosten"
+      },
+      "filament": {
+        "name": "Filament"
+      },
+      "monat_drucke": {
+        "name": "Drucke im Monat"
+      },
+      "monat_kosten": {
+        "name": "Kosten im Monat"
+      },
+      "gesamt_kosten": {
+        "name": "Kosten gesamt"
+      },
+      "gesamt_filament": {
+        "name": "Filament gesamt"
+      },
+      "gesamt_zeit": {
+        "name": "Druckzeit gesamt"
+      }
+    },
+    "image": {
+      "foto": {
+        "name": "Letztes Foto"
+      }
+    },
+    "event": {
+      "meldung": {
+        "name": "Meldung",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "gestartet": "Gestartet",
+              "fertig": "Fertig",
+              "abgebrochen": "Abgebrochen",
+              "reicht_nicht": "Filament reicht nicht",
+              "knapp": "Filament knapp"
+            }
+          }
+        }
+      }
+    }
+  }
+}

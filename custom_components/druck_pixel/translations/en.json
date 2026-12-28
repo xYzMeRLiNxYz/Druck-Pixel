@@ -1,0 +1,169 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Druck Pixel",
+        "description": "For Bambu Lab printers the next step is mostly filled in.",
+        "data": {
+          "name": "Name",
+          "drucker": "Printer"
+        },
+        "data_description": {
+          "drucker": "Optional, only for the Bambu Lab integration."
+        }
+      },
+      "werte": {
+        "title": "Where do the values come from?",
+        "data": {
+          "status": "Print status",
+          "filament_kg": "Filament price",
+          "energie": "Energy meter",
+          "strompreis": "Electricity price",
+          "gewicht": "Print weight",
+          "faecher": "AMS slots",
+          "knapp_g": "Low below",
+          "kamera": "Camera",
+          "titelbild": "Model picture",
+          "titel": "Print name",
+          "fortschritt": "Progress"
+        },
+        "data_description": {
+          "status": "With states such as running, pause, finish and failed.",
+          "filament_kg": "Used for everything without its own price.",
+          "energie": "Optional. kWh meter of the plug that powers only the printer.",
+          "strompreis": "Optional, in € or ct per kWh.",
+          "gewicht": "Optional. Without it only electricity is counted.",
+          "faecher": "Optional. Needed for colors, own prices and the warning when a spool will not last.",
+          "knapp_g": "You are told when a spool holds less after a print. The AMS only knows this for Bambu Lab spools.",
+          "kamera": "Optional, for a photo at the end.",
+          "titelbild": "Optional.",
+          "titel": "Optional.",
+          "fortschritt": "Optional. Used to estimate the filament of aborted prints."
+        }
+      },
+      "reconfigure": {
+        "title": "Change settings",
+        "data": {
+          "status": "Print status",
+          "filament_kg": "Filament price",
+          "energie": "Energy meter",
+          "strompreis": "Electricity price",
+          "gewicht": "Print weight",
+          "faecher": "AMS slots",
+          "knapp_g": "Low below",
+          "kamera": "Camera",
+          "titelbild": "Model picture",
+          "titel": "Print name",
+          "fortschritt": "Progress"
+        },
+        "data_description": {
+          "status": "With states such as running, pause, finish and failed.",
+          "filament_kg": "Used for everything without its own price.",
+          "energie": "Optional. kWh meter of the plug that powers only the printer.",
+          "strompreis": "Optional, in € or ct per kWh.",
+          "gewicht": "Optional. Without it only electricity is counted.",
+          "faecher": "Optional. Needed for colors, own prices and the warning when a spool will not last.",
+          "knapp_g": "You are told when a spool holds less after a print. The AMS only knows this for Bambu Lab spools.",
+          "kamera": "Optional, for a photo at the end.",
+          "titelbild": "Optional.",
+          "titel": "Optional.",
+          "fortschritt": "Optional. Used to estimate the filament of aborted prints."
+        }
+      }
+    },
+    "error": {
+      "name": "Please enter a name."
+    },
+    "abort": {
+      "already_configured": "This printer is already set up.",
+      "reconfigure_successful": "Saved."
+    }
+  },
+  "config_subentries": {
+    "preis": {
+      "entry_type": "Filament price",
+      "initiate_flow": {
+        "user": "Add filament price",
+        "reconfigure": "Change price"
+      },
+      "step": {
+        "user": {
+          "title": "Add filament price",
+          "data": {
+            "passt_zu": "Matches",
+            "eur_kg": "Price"
+          },
+          "data_description": {
+            "passt_zu": "Material or name, such as ASA or PLA Silk. The more specific one wins."
+          }
+        },
+        "reconfigure": {
+          "title": "Change price",
+          "data": {
+            "passt_zu": "Matches",
+            "eur_kg": "Price"
+          },
+          "data_description": {
+            "passt_zu": "Material or name, such as ASA or PLA Silk. The more specific one wins."
+          }
+        }
+      },
+      "error": {
+        "name": "Please enter something.",
+        "gibt_es": "There already is a price for this."
+      },
+      "abort": {
+        "reconfigure_successful": "Saved."
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "letzter": {
+        "name": "Last print"
+      },
+      "kosten": {
+        "name": "Cost"
+      },
+      "filament": {
+        "name": "Filament"
+      },
+      "monat_drucke": {
+        "name": "Prints this month"
+      },
+      "monat_kosten": {
+        "name": "Cost this month"
+      },
+      "gesamt_kosten": {
+        "name": "Total cost"
+      },
+      "gesamt_filament": {
+        "name": "Total filament"
+      },
+      "gesamt_zeit": {
+        "name": "Total print time"
+      }
+    },
+    "image": {
+      "foto": {
+        "name": "Last photo"
+      }
+    },
+    "event": {
+      "meldung": {
+        "name": "Notification",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "gestartet": "Started",
+              "fertig": "Finished",
+              "abgebrochen": "Aborted",
+              "reicht_nicht": "Not enough filament",
+              "knapp": "Filament low"
+            }
+          }
+        }
+      }
+    }
+  }
+}
