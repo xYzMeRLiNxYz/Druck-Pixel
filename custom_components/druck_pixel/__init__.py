@@ -8,7 +8,7 @@ from homeassistant.core import HomeAssistant
 from .bilder import Bilder
 from .zentrale import DruckEntry, Zentrale, ablage
 
-PLATFORMS = [Platform.EVENT, Platform.IMAGE, Platform.SENSOR]
+PLATFORMS = [Platform.EVENT, Platform.IMAGE, Platform.NUMBER, Platform.SENSOR]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: DruckEntry) -> bool:

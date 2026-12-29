@@ -34,7 +34,7 @@
           "strompreis": "Freiwillig, in € oder ct je kWh.",
           "gewicht": "Freiwillig. Ohne Gewicht gibt es nur Stromkosten.",
           "faecher": "Freiwillig. Damit klappen Farben, eigene Preise und die Warnung, wenn eine Rolle nicht reicht.",
-          "knapp_g": "Hat eine Rolle nach einem Druck weniger, kommt eine Meldung. Das kennt das AMS nur bei Rollen von Bambu Lab.",
+          "knapp_g": "Hat eine Rolle nach einem Druck weniger, kommt eine Meldung. Bei Rollen ohne Chip trägst du den Rest einmal ein.",
           "kamera": "Freiwillig, für ein Foto am Ende.",
           "titelbild": "Freiwillig.",
           "titel": "Freiwillig.",
@@ -63,7 +63,7 @@
           "strompreis": "Freiwillig, in € oder ct je kWh.",
           "gewicht": "Freiwillig. Ohne Gewicht gibt es nur Stromkosten.",
           "faecher": "Freiwillig. Damit klappen Farben, eigene Preise und die Warnung, wenn eine Rolle nicht reicht.",
-          "knapp_g": "Hat eine Rolle nach einem Druck weniger, kommt eine Meldung. Das kennt das AMS nur bei Rollen von Bambu Lab.",
+          "knapp_g": "Hat eine Rolle nach einem Druck weniger, kommt eine Meldung. Bei Rollen ohne Chip trägst du den Rest einmal ein.",
           "kamera": "Freiwillig, für ein Foto am Ende.",
           "titelbild": "Freiwillig.",
           "titel": "Freiwillig.",
@@ -163,6 +163,11 @@
             }
           }
         }
+      }
+    },
+    "number": {
+      "rest": {
+        "name": "Rest {fach}"
       }
     }
   }

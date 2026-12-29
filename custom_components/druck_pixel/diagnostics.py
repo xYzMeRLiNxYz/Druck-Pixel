@@ -22,6 +22,6 @@ async def async_get_config_entry_diagnostics(hass: HomeAssistant, entry: DruckEn
     return raus | {
         "sensoren": {e: s.state if (s := hass.states.get(e)) else None for e in werte},
         "faecher": {e: fach_name(hass, e) for e in entry.data.get(c.CONF_FAECHER, [])},
-        "laufend": ohne(z.druck.speichern()) if z.druck else None, "monate": z.buch.monate, "gesamt": z.buch.gesamt,
+        "rollen": z.rollen, "laufend": ohne(z.druck.speichern()) if z.druck else None, "monate": z.buch.monate, "gesamt": z.buch.gesamt,
         "letzte": [ohne(x) for x in z.buch.laeufe[-10:]],
     }

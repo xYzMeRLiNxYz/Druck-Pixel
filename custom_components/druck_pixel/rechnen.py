@@ -79,7 +79,7 @@ class Druck:
             "von": round(self.von), "bis": round(max(bis, self.von)), "min": round(max(0.0, bis - self.von) / 60), "name": self.name, "ok": ok,
             "g": round(self.gramm * teil, 1), "filament": round(eur, 4), "kwh": round(self.kwh, 4), "strom": round(self.strom, 4),
             "eur": round(eur + self.strom, 4), "geschaetzt": not ok and self.gramm > 0,
-            "faecher": [{k: v for k, v in f.items() if k != "rest"} | {"g": round(f["g"] * teil, 1)} for f in self.faecher], "bild": self.bild, "foto": None,
+            "faecher": [{k: v for k, v in f.items() if k not in ("rest", "chip")} | {"g": round(f["g"] * teil, 1)} for f in self.faecher], "bild": self.bild, "foto": None,
         }
 
     def speichern(self) -> dict[str, Any]:

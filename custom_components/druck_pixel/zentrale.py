@@ -25,6 +25,7 @@ _LOGGER = logging.getLogger(__name__)
 KWH = {"kWh": 1, "Wh": 0.001, "MWh": 1000}
 MIT_BILD = 60
 REST_NACH = 300
+MAX_ROLLEN = 60
 
 type DruckEntry = ConfigEntry[Zentrale]
 
@@ -58,6 +59,16 @@ def fach_name(hass: HomeAssistant, entity_id: str) -> str | None:
     return f"AMS HT {nr - 127}" if nr >= 128 else f"AMS {nr} Tray {slot}"
 
 
+def merker(fach: str, i: dict[str, Any]) -> str:
+    """Woran eine schon gemeldete knappe Rolle erkannt wird."""
+    return f"{fach}|{i['name']}|{i['farbe']}"
+
+
+def rolle(fach: str, i: dict[str, Any]) -> str:
+    """Eine Rolle ohne Chip hat keine Nummer. Fach, Material, Name und Farbe müssen reichen."""
+    return f"{fach}|{i.get('typ')}|{i.get('name')}|{i.get('farbe')}"
+
+
 class Zentrale:
     """Eine je Drucker."""
 
@@ -70,6 +81,7 @@ class Zentrale:
         self.buch = Buch()
         self.druck: Druck | None = None
         self.knapp: list[str] = []
+        self.rollen: dict[str, float] = {}  # selbst gezählter Rest von Rollen ohne Chip
         self.strompreis = 0.0
         self._ablage = ablage(hass, entry.entry_id)
         self._hoerer: list[Callable[[str | None, dict[str, Any]], None]] = []
@@ -80,7 +92,7 @@ class Zentrale:
         """Alten Stand holen."""
         if alt := await self._ablage.async_load():
             self.buch = Buch(**alt["buch"])
-            self.knapp = alt["knapp"]
+            self.knapp, self.rollen = alt["knapp"], alt.get("rollen", {})
             self.druck = Druck(**alt["druck"]) if alt["druck"] else None
 
     @callback
@@ -89,6 +101,9 @@ class Zentrale:
         d = self.d
         alle = {d[c.CONF_STATUS], *(d.get(k) for k in (c.CONF_GEWICHT, c.CONF_TITEL, c.CONF_FORTSCHRITT, c.CONF_ENERGIE, c.CONF_STROMPREIS))} - {None}
         self.entry.async_on_unload(async_track_state_change_event(self.hass, list(alle), self._neu))
+        if d.get(c.CONF_FAECHER):
+            self.entry.async_on_unload(async_track_state_change_event(self.hass, d[c.CONF_FAECHER], self._fach_neu))
+            self._umziehen()
         self._tarif()
         if self.druck and (e := self._zaehler()) is not None:
             self.druck.energie(e, self.strompreis)
@@ -97,7 +112,7 @@ class Zentrale:
     def _stand(self) -> dict[str, Any]:
         b = self.buch
         return {
-            "buch": {"laeufe": b.laeufe, "monate": b.monate, "gesamt": b.gesamt}, "knapp": self.knapp,
+            "buch": {"laeufe": b.laeufe, "monate": b.monate, "gesamt": b.gesamt}, "knapp": self.knapp, "rollen": self.rollen,
             "druck": self.druck.speichern() if self.druck else None,
         }
 
@@ -136,9 +151,59 @@ class Zentrale:
                     rest = None
             raus[name] = {
                 "typ": a.get("type"), "name": a.get("name") or s.state, "farbe": str(a.get("color") or "")[:7] or None, "farbname": a.get("color_name"),
-                "rest": round(rest) if echt and isinstance(rest, (int, float)) else None,
+                "rest": round(rest) if echt and isinstance(rest, (int, float)) else None, "chip": echt,
             }
+            if not echt and (g := self.rollen.get(rolle(name, raus[name]))) is not None:
+                raus[name]["rest"] = round(g)
         return raus
+
+    # ---- Rollen ohne Chip
+
+    def ohne_chip(self, entity_id: str) -> tuple[str, dict[str, Any]] | None:
+        """Fach und Rolle, wenn dort gerade eine Rolle steckt, die das AMS nicht messen kann."""
+        name = fach_name(self.hass, entity_id)
+        i = self.faecher().get(name) if name else None
+        return (name, i) if name and i and not i["chip"] else None
+
+    @callback
+    def rest_setzen(self, entity_id: str, gramm: float) -> None:
+        """So viel ist jetzt auf der Rolle in diesem Fach."""
+        if (da := self.ohne_chip(entity_id)) is None:
+            return
+        k = rolle(*da)
+        self.rollen.pop(k, None)
+        self.rollen = dict([*self.rollen.items(), (k, float(gramm))][-MAX_ROLLEN:])
+        if gramm > self.d[c.CONF_KNAPP]:
+            self.knapp = [x for x in self.knapp if x != merker(*da)]
+        self._wiegen()  # läuft gerade ein Druck, lässt sich jetzt sagen, ob es reicht
+        self._ablage.async_delay_save(self._stand, 1)
+        self._bescheid()
+
+    @callback
+    def _fach_neu(self, _: Event[EventStateChangedData]) -> None:
+        self._umziehen()
+        self._bescheid()
+
+    @callback
+    def _umziehen(self) -> None:
+        """Eine Rolle nimmt ihren Rest mit in ein anderes Fach, aber nur, wenn sie im alten sicher nicht mehr steckt."""
+        da = self.faecher()
+        leer = {fach_name(self.hass, e) for e in self.d.get(c.CONF_FAECHER, []) if (s := self.hass.states.get(e)) and s.state not in c.WEG and s.attributes.get("empty")}
+        for fach, i in da.items():
+            k = rolle(fach, i)
+            if i["chip"] or k in self.rollen:
+                continue
+            for alt in reversed(self.rollen):
+                war, art = alt.split("|", 1)
+                if art == k.split("|", 1)[1] and (war in leer or (war in da and rolle(war, da[war]) != alt)):
+                    self.rollen[k] = self.rollen.pop(alt)
+                    self._ablage.async_delay_save(self._stand, 1)
+                    break
+
+    def _abziehen(self, lauf: dict[str, Any]) -> None:
+        for f in lauf["faecher"]:
+            if f["fach"] and (k := rolle(f["fach"], f)) in self.rollen:
+                self.rollen[k] = max(0.0, round(self.rollen[k] - f["g"], 1))
 
     # ---- Ablauf
 
@@ -231,6 +296,7 @@ class Zentrale:
         if not x.lief:
             return  # nur vorbereitet, nie gedruckt
         lauf = x.schluss(bis, ok)
+        self._abziehen(lauf)
         self.buch.dazu(lauf, dt_util.as_local(dt_util.utc_from_timestamp(bis)).strftime("%Y-%m"))
         self.entry.async_create_task(self.hass, self._abschluss(lauf), "Druck Pixel Foto")
 
@@ -274,7 +340,7 @@ class Zentrale:
         benutzt, wenig = {f["fach"] for f in lauf["faecher"]}, []
         jetzt_da = self.faecher()
         for fach, i in jetzt_da.items():
-            k = f"{fach}|{i['name']}|{i['farbe']}"
+            k = merker(fach, i)
             if i["rest"] is None:
                 continue
             if i["rest"] > self.d[c.CONF_KNAPP]:

@@ -34,7 +34,7 @@
           "strompreis": "Optional, in € or ct per kWh.",
           "gewicht": "Optional. Without it only electricity is counted.",
           "faecher": "Optional. Needed for colors, own prices and the warning when a spool will not last.",
-          "knapp_g": "You are told when a spool holds less after a print. The AMS only knows this for Bambu Lab spools.",
+          "knapp_g": "You are notified when a spool has less left after a print. For spools without a chip, enter the remaining amount once.",
           "kamera": "Optional, for a photo at the end.",
           "titelbild": "Optional.",
           "titel": "Optional.",
@@ -63,7 +63,7 @@
           "strompreis": "Optional, in € or ct per kWh.",
           "gewicht": "Optional. Without it only electricity is counted.",
           "faecher": "Optional. Needed for colors, own prices and the warning when a spool will not last.",
-          "knapp_g": "You are told when a spool holds less after a print. The AMS only knows this for Bambu Lab spools.",
+          "knapp_g": "You are notified when a spool has less left after a print. For spools without a chip, enter the remaining amount once.",
           "kamera": "Optional, for a photo at the end.",
           "titelbild": "Optional.",
           "titel": "Optional.",
@@ -163,6 +163,11 @@
             }
           }
         }
+      }
+    },
+    "number": {
+      "rest": {
+        "name": "Remaining {fach}"
       }
     }
   }
